@@ -2,6 +2,12 @@
 #include "esphome/core/application.h"
 #include "esphome/core/log.h"
 #include "esphome/core/hal.h"
+// Newer ESPHome moved str_sprintf() here; older releases declare it in helpers.h.
+#if __has_include("esphome/core/alloc_helpers.h")
+#include "esphome/core/alloc_helpers.h"
+#else
+#include "esphome/core/helpers.h"
+#endif
 #include <cmath>
 
 namespace esphome {
